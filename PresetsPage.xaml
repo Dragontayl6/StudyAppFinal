@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="StudyAppFinal.PresetsPage"
+    Title="Presets">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <Label
+                Text="My Presets"
+                FontSize="30"
+                HorizontalOptions="Center"/>
+
+            <Label
+                Text="Choose a preset to study."/>
+
+            <VerticalStackLayout
+                x:Name="PresetList"
+                Spacing="10"/>
+
+            <BoxView HeightRequest="1"
+                     BackgroundColor="Gray"/>
+
+            <Label
+                Text="Create Your Own Preset"
+                FontSize="24"/>
+
+            <Entry
+                x:Name="PresetNameEntry"
+                Placeholder="Preset name"/>
+
+            <Label
+                Text="Add questions and answers"
+                FontSize="18"/>
+
+            <VerticalStackLayout
+                x:Name="QuestionInputs"
+                Spacing="15"/>
+
+            <Button
+                Text="Add Question"
+                Clicked="OnAddQuestionClicked"/>
+
+            <Button
+                Text="Save Preset"
+                Clicked="OnSavePresetClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="StudyAppFinal.FlashCardsPage"
+    Title="Flash Cards">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <Label
+                Text="Flash Cards"
+                FontSize="30"
+                HorizontalOptions="Center"/>
+
+            <!-- Card setup -->
+            <VerticalStackLayout x:Name="SetupPage"
+                                 Spacing="15">
+
+                <Label
+                    Text="How many cards would you like to make?"/>
+
+                <Entry
+                    x:Name="CardCountEntry"
+                    Placeholder="Enter number of cards"
+                    Keyboard="Numeric"/>
+
+                <Button
+                    Text="Add Cards"
+                    Clicked="OnAddCardsClicked"/>
+
+                <VerticalStackLayout
+                    x:Name="CardInputs"
+                    Spacing="15"/>
+
+                <Button
+                    x:Name="StartButton"
+                    Text="Start Studying"
+                    Clicked="OnStartClicked"
+                    IsVisible="False"/>
+
+            </VerticalStackLayout>
+
+            <!-- Studying -->
+            <VerticalStackLayout
+                x:Name="StudyPage"
+                IsVisible="False"
+                Spacing="20">
+
+                <Label
+                    x:Name="CardNumberLabel"
+                    FontSize="18"
+                    HorizontalOptions="Center"/>
+
+                <Label
+                    x:Name="QuestionLabel"
+                    FontSize="24"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"/>
+
+                <Label
+                    x:Name="AnswerLabel"
+                    FontSize="20"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    IsVisible="False"/>
+
+                <Button
+                    x:Name="ShowAnswerButton"
+                    Text="Show Answer"
+                    Clicked="OnShowAnswerClicked"/>
+
+                <Button
+                    x:Name="NextButton"
+                    Text="Next Card"
+                    Clicked="OnNextClicked"
+                    IsVisible="False"/>
+
+            </VerticalStackLayout>
+
+            <!-- Finished page -->
+            <VerticalStackLayout
+                x:Name="FinishedPage"
+                IsVisible="False"
+                Spacing="20">
+
+                <Label
+                    Text="You're Done!"
+                    FontSize="30"
+                    HorizontalOptions="Center"/>
+
+                <Label
+                    Text="What would you like to do next?"
+                    HorizontalOptions="Center"/>
+
+                <Button
+                    Text="Study Again"
+                    Clicked="OnAgainClicked"/>
+
+                <Button
+                    Text="Make More Cards"
+                    Clicked="OnMoreCardsClicked"/>
+
+                <Button
+                    Text="Main Menu"
+                    Clicked="OnMenuClicked"/>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

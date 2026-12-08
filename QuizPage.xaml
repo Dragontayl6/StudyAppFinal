@@ -1,0 +1,136 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="StudyAppFinal.QuizPage"
+    Title="Quiz">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="15">
+
+            <!-- First screen: Choose quiz type -->
+            <VerticalStackLayout x:Name="ChoiceArea"
+                                 Spacing="20">
+
+                <Label Text="Quiz"
+                       FontSize="32"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Would you like to take a preset quiz or make your own?"
+                       FontSize="18"
+                       HorizontalTextAlignment="Center"/>
+
+                <Button Text="Take a Preset Quiz"
+                        Clicked="OnPresetQuizClicked"/>
+
+                <Button Text="Make My Own Quiz"
+                        Clicked="OnMakeOwnQuizClicked"/>
+
+            </VerticalStackLayout>
+
+            <!-- Preset quiz selection -->
+            <VerticalStackLayout x:Name="PresetArea"
+                                 IsVisible="False"
+                                 Spacing="15">
+
+                <Label Text="Choose a Preset Quiz"
+                       FontSize="26"
+                       HorizontalOptions="Center"/>
+
+                <VerticalStackLayout x:Name="PresetList"
+                                     Spacing="10"/>
+
+                <Button Text="Back"
+                        Clicked="OnBackClicked"/>
+
+            </VerticalStackLayout>
+
+            <!-- Create your own quiz -->
+            <VerticalStackLayout x:Name="CreateQuizArea"
+                                 IsVisible="False"
+                                 Spacing="15">
+
+                <Label Text="Create Your Quiz"
+                       FontSize="30"
+                       HorizontalOptions="Center"/>
+
+                <Entry x:Name="QuizNameEntry"
+                       Placeholder="Quiz name"/>
+
+                <Label Text="Add your questions and answers."/>
+
+                <VerticalStackLayout x:Name="QuizInputs"
+                                     Spacing="15"/>
+
+                <Button Text="Add Question"
+                        Clicked="OnAddQuestionClicked"/>
+
+                <Button Text="Start Quiz"
+                        Clicked="OnStartQuizClicked"/>
+
+                <Button Text="Back"
+                        Clicked="OnBackClicked"/>
+
+            </VerticalStackLayout>
+
+            <!-- Taking the quiz -->
+            <VerticalStackLayout x:Name="QuizArea"
+                                 IsVisible="False"
+                                 Spacing="20">
+
+                <Label x:Name="QuestionNumberLabel"
+                       FontSize="18"
+                       HorizontalOptions="Center"/>
+
+                <Label x:Name="QuestionLabel"
+                       FontSize="24"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"/>
+
+                <Button x:Name="Option1Button"
+                        Clicked="OnOptionClicked"/>
+
+                <Button x:Name="Option2Button"
+                        Clicked="OnOptionClicked"/>
+
+                <Button x:Name="Option3Button"
+                        Clicked="OnOptionClicked"/>
+
+                <Button x:Name="Option4Button"
+                        Clicked="OnOptionClicked"/>
+
+                <Label x:Name="FeedbackLabel"
+                       FontSize="18"
+                       HorizontalOptions="Center"/>
+
+                <Button x:Name="NextButton"
+                        Text="Next Question"
+                        Clicked="OnNextClicked"
+                        IsVisible="False"/>
+
+            </VerticalStackLayout>
+
+            <!-- Results -->
+            <VerticalStackLayout x:Name="ResultsArea"
+                                 IsVisible="False"
+                                 Spacing="20">
+
+                <Label Text="Quiz Finished!"
+                       FontSize="30"
+                       HorizontalOptions="Center"/>
+
+                <Label x:Name="ScoreLabel"
+                       FontSize="22"
+                       HorizontalOptions="Center"/>
+
+                <Button Text="Try Again"
+                        Clicked="OnTryAgainClicked"/>
+
+                <Button Text="Main Menu"
+                        Clicked="OnMenuClicked"/>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
